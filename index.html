@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VEXORA | Financial Technology</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#080d18;color:white;
+
+ font-family:Arial,sans-serif;
+
+}
+
+header{
+
+ padding:22px 7%;display:flex;
+
+ justify-content:space-between;align-items:center;
+
+ border-bottom:1px solid #202a3b;
+
+}
+
+.logo{font-size:27px;font-weight:bold;color:#55a6ff}
+
+button{
+
+ background:#398cff;color:white;border:0;
+
+ padding:13px 22px;border-radius:9px;
+
+ font-weight:bold;cursor:pointer;
+
+}
+
+main{padding:65px 7%;max-width:1000px;margin:auto}
+
+h1{font-size:43px;margin-bottom:15px}
+
+p{color:#aab6ca;line-height:1.7}
+
+.panel{
+
+ background:#111a2a;border:1px solid #26364d;
+
+ padding:25px;border-radius:16px;margin-top:25px;
+
+}
+
+input{
+
+ width:100%;padding:15px;margin:10px 0;
+
+ background:#080d18;border:1px solid #34445d;
+
+ border-radius:8px;color:white;
+
+}
+
+.stat{
+
+ display:grid;grid-template-columns:repeat(2,1fr);
+
+ gap:15px;margin-top:20px;
+
+}
+
+.stat div{
+
+ background:#18243a;padding:20px;
+
+ border-radius:12px;
+
+}
+
+.small{font-size:13px;color:#8799b3}
+
+footer{text-align:center;padding:30px;color:#74839b}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <div class="logo">VEXORA</div>
+
+ <button onclick="showLogin()">Login</button>
+
+</header>
+
+<main>
+
+ <p style="color:#55a6ff">FINANCIAL TECHNOLOGY PLATFORM</p>
+
+ <h1>Build Your Financial Future.</h1>
+
+ <p>
+
+ Explore financial technology, learn about investing,
+
+ and monitor your portfolio through one platform.
+
+ </p>
+
+ <button onclick="showRegister()">Get Started</button>
+
+ <section class="panel">
+
+  <h2>Why Vexora?</h2>
+
+  <div class="stat">
+
+   <div>
+
+    <h3>Smart Dashboard</h3>
+
+    <p>Monitor your demo portfolio.</p>
+
+   </div>
+
+   <div>
+
+    <h3>Market Insights</h3>
+
+    <p>Explore financial information.</p>
+
+   </div>
+
+   <div>
+
+    <h3>Portfolio Tracking</h3>
+
+    <p>Track simulated investments.</p>
+
+   </div>
+
+   <div>
+
+    <h3>Secure Access</h3>
+
+    <p>Explore account interface features.</p>
+
+   </div>
+
+  </div>
+
+ </section>
+
+ <section class="panel" id="account">
+
+  <h2>Investment Calculator</h2>
+
+  <p>Educational simulation only. Not an earnings promise.</p>
+
+  <input id="amount" type="number"
+
+   placeholder="Enter sample amount (₱)">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <p id="result"></p>
+
+ </section>
+
+ <section class="panel" id="login" style="display:none">
+
+  <h2>Login</h2>
+
+  <input placeholder="Email address">
+
+  <input type="password" placeholder="Password">
+
+  <p>Demo interface only. Authentication is not connected.</p>
+
+ </section>
+
+ <section class="panel" id="register" style="display:none">
+
+  <h2>Create Account</h2>
+
+  <input placeholder="Full name">
+
+  <input placeholder="Email address">
+
+  <input type="password" placeholder="Password">
+
+  <p>Demo interface only. Registration is not connected.</p>
+
+ </section>
+
+</main>
+
+<footer>
+
+ VEXORA © 2026 | Financial Technology
+
+ <p>Demo platform. No real deposits or withdrawals.</p>
+
+</footer>
+
+<script>
+
+function calculate(){
+
+ const amount=Number(document.getElementById("amount").value);
+
+ const result=document.getElementById("result");
+
+ if(!Number.isFinite(amount)||amount<=0){
+
+  result.textContent="Enter a valid amount.";
+
+  return;
+
+ }
+
+ result.textContent=
+
+ "Sample portfolio amount: ₱"+amount.toLocaleString("en-PH")+
+
+ ". No actual earnings are generated.";
+
+}
+
+function showLogin(){
+
+ document.getElementById("login").style.display="block";
+
+ document.getElementById("register").style.display="none";
+
+ document.getElementById("login").scrollIntoView();
+
+}
+
+function showRegister(){
+
+ document.getElementById("register").style.display="block";
+
+ document.getElementById("login").style.display="none";
+
+ document.getElementById("register").scrollIntoView();
+
+}
+
+</script>
+
+</body>
+
+</html>
